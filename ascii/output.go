@@ -1,5 +1,7 @@
 package ascii
 
+import "fmt"
+
 func OutputCharacters(input string, charmap map[rune][]string) {
 	var res []string
 	for i := 0; i < 8; i++ {
@@ -10,6 +12,6 @@ func OutputCharacters(input string, charmap map[rune][]string) {
 		res = append(res, line)
 	}
 	for _, linec := range res {
-		println(linec, "$")
+		fmt.Println(linec, "$")
 	}
 }
