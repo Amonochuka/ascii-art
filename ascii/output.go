@@ -2,11 +2,12 @@ package ascii
 
 import "fmt"
 
-func OutputCharacters(input []string, charmap map[rune][]string) {
+func BuildASCII(input []string, charmap map[rune][]string) []string {
 	var res []string
+
 	for _, word := range input {
 		if word == "" {
-			res = append(res, word)
+			res = append(res, "")
 			continue
 		}
 		for i := 0; i < 8; i++ {
@@ -17,7 +18,11 @@ func OutputCharacters(input []string, charmap map[rune][]string) {
 			res = append(res, line)
 		}
 	}
-	for _, linec := range res {
-		fmt.Println(linec)
+	return res
+}
+
+func OutputCharacters(input []string, charmap map[rune][]string) {
+	for _, line := range BuildASCII(input, charmap) {
+		fmt.Println(line)
 	}
 }
