@@ -4,8 +4,8 @@ import "fmt"
 
 func OutputCharacters(input []string, charmap map[rune][]string) {
 	var res []string
-	for _ , word := range input{
-		if word == ""{
+	for _, word := range input {
+		if word == "" {
 			res = append(res, word)
 			continue
 		}
@@ -16,7 +16,7 @@ func OutputCharacters(input []string, charmap map[rune][]string) {
 			}
 			res = append(res, line)
 		}
-	}  
+	}
 	for _, linec := range res {
 		fmt.Println(linec)
 	}

@@ -18,5 +18,4 @@ func ReadLinesFromFile(filename string) ([]string, error) {
 		lines = append(lines, scanner.Text())
 	}
 	return lines, scanner.Err()
-
 }
