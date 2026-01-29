@@ -1,6 +1,7 @@
 package ascii
 
 import "testing"
+import "ascii-art/ascii"
 
 func TestMapToASCII(t *testing.T) {
 	// Each char uses 9 lines, but only 8 are stored enough lines for all ASCII printable chars
@@ -11,7 +12,7 @@ func TestMapToASCII(t *testing.T) {
 		lines[i] = "line"
 	}
 
-	charmap := MapToASCII(lines)
+	charmap := ascii.MapToASCII(lines)
 
 	//  Check number of mapped characters
 	if len(charmap) != totalChars {

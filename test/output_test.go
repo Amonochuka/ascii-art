@@ -1,6 +1,7 @@
 package ascii
 
 import "testing"
+import "ascii-art/ascii"
 
 func TestBuildASCII(t *testing.T) {
 	input := []string{"A"}
@@ -29,7 +30,7 @@ func TestBuildASCII(t *testing.T) {
 		"     ",
 	}
 
-	result := BuildASCII(input, charmap)
+	result := ascii.BuildASCII(input, charmap)
 
 	if len(result) != len(expected) {
 		t.Fatalf("expected %d lines, got %d", len(expected), len(result))

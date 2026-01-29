@@ -1,12 +1,11 @@
 package ascii
 
 import "testing"
-import "fmt"
+import "ascii-art/ascii"
 
-func TestReader(t *testing.T){
-	lines , _ := ReadLinesFromFile("../standard.txt")
+func TestReader(t *testing.T) {
+	lines, _ := ascii.ReadLinesFromFile("../standard.txt")
 	got := len(lines)
-	fmt.Println(len(lines))
 
 	want := 855
 
