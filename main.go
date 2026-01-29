@@ -19,6 +19,7 @@ func main() {
 	if input == "" || input == "\\n"{
 		if input == "\\n" {
 			fmt.Println("")
+			os.Exit(0)
 		} else {
 			os.Exit(0)
 		}
