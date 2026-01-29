@@ -16,7 +16,7 @@ func main() {
 	// Read arguments
 	input := os.Args[1]
 	//fmt.Println(input)
-	if input == "" || input == "\\n" || len(os.Args) != 2{
+	if input == "" || input == "\\n"{
 		if input == "\\n" {
 			fmt.Println("")
 		} else {
