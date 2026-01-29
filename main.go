@@ -8,24 +8,24 @@ import (
 )
 
 func main() {
-	// Read arguments
-	input := os.Args[1]
-
-	//fmt.Println(input)
-	if input == "" || input == "\\n" || len(input) != 1 {
-		if input == "\\n" {
-			fmt.Println("")
-		} else if len(input) != 1 {
-			fmt.Println("Invalid number of arguments")
-			os.Exit(0)
-		}
+	//Error handling for invalid number of arguments
+	if len(os.Args) != 2{
+		fmt.Println("Invalid number of arguments")
 		os.Exit(0)
 	}
+	// Read arguments
+	input := os.Args[1]
+	//fmt.Println(input)
+	if input == "" || input == "\\n" || len(os.Args) != 2{
+		if input == "\\n" {
+			fmt.Println("")
+		} else {
+			os.Exit(0)
+		}
+	}
 
-	//Split the input based on the "\n" delimeter
 	inputLines := strings.Split(input, "\\n")
-
-	// Readlines from the file
+//Read the lines from the file
 	lines, err := ascii.ReadLinesFromFile("standard.txt")
 	if err != nil {
 		return
