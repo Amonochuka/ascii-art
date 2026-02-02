@@ -6,10 +6,11 @@ import (
 )
 
 func Generate(input string, banner string) ([]string, error) {
-	
+
 	if strings.TrimSpace(input) == "" {
 		return nil, fmt.Errorf("input is empty")
 	}
+	input = strings.ReplaceAll(input, `\n`, "\n")
 
 	bannerFile := banner + ".txt"
 
