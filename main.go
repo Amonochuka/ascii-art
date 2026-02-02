@@ -4,38 +4,27 @@ import (
 	"ascii-art/ascii"
 	"fmt"
 	"os"
-	"strings"
 )
 
 func main() {
-	//Error handling for invalid number of arguments
-	if len(os.Args) != 2{
-		fmt.Println("Invalid number of arguments")
-		os.Exit(0)
+	// Validate arguments
+	if len(os.Args) != 3 {
+		fmt.Println("Usage: ./ascii-art 'text' banner")
+		os.Exit(1)
 	}
-	// Read arguments
+
 	input := os.Args[1]
-	//fmt.Println(input)
-	if input == "" || input == "\\n"{
-		if input == "\\n" {
-			fmt.Println("")
-			os.Exit(0)
-		} else {
-			os.Exit(0)
-		}
-	}
+	banner := os.Args[2]
 
-	inputLines := strings.Split(input, "\\n")
-//Read the lines from the file
-	lines, err := ascii.ReadLinesFromFile("standard.txt")
+	// Call the reusable Generate function
+	art, err := ascii.Generate(input, banner)
 	if err != nil {
-		return
+		fmt.Println("Error:", err)
+		os.Exit(1)
 	}
 
-	// Read file and map the characters.
-	charmap := ascii.MapToASCII(lines)
-
-	// output our character
-	ascii.OutputCharacters(inputLines, charmap)
-
+	// Print each line of the generated ASCII art
+	for _, line := range art {
+		fmt.Println(line)
+	}
 }
