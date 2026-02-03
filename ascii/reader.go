@@ -2,20 +2,25 @@ package ascii
 
 import (
 	"bufio"
-	"os"
+	"bytes"
+
+	"fmt"
 )
 
+// ReadLinesFromFile reads a banner file from the embedded FS using a bufio.Scanner
 func ReadLinesFromFile(filename string) ([]string, error) {
-	file, err := os.Open(filename)
+	// Read file from embed FS
+	data, err := bannerFS.ReadFile("banners/" + filename)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("could not read banner file '%s': %w", filename, err)
 	}
-	defer file.Close()
 
+	// Use bufio.Scanner to split into lines
+	scanner := bufio.NewScanner(bytes.NewReader(data))
 	var lines []string
-	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		lines = append(lines, scanner.Text())
 	}
+
 	return lines, scanner.Err()
 }

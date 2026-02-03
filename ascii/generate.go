@@ -3,7 +3,11 @@ package ascii
 import (
 	"fmt"
 	"strings"
+	"embed"
 )
+
+//go:embed banners/*.txt
+var bannerFS embed.FS
 
 func Generate(input string, banner string) ([]string, error) {
 
