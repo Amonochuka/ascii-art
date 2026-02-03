@@ -1,7 +1,7 @@
 package main
 
 import (
-	"ascii-art/ascii"
+	"learn.zone01kisumu.ke/git/aochuka/ascii-art/ascii"
 	"fmt"
 	"os"
 )

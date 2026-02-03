@@ -1,7 +1,7 @@
 package ascii
 
 import "testing"
-import "ascii-art/ascii"
+import "learn.zone01kisumu.ke/git/aochuka/ascii-art/ascii"
 
 func TestMapToASCII(t *testing.T) {
 	// Each char uses 9 lines, but only 8 are stored enough lines for all ASCII printable chars

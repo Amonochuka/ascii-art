@@ -1,7 +1,7 @@
 package ascii
 
 import "testing"
-import "ascii-art/ascii"
+import "learn.zone01kisumu.ke/git/aochuka/ascii-art/ascii"
 
 func TestReader(t *testing.T) {
 	lines, _ := ascii.ReadLinesFromFile("../standard.txt")
