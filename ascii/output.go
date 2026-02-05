@@ -10,10 +10,16 @@ func BuildASCII(input []string, charmap map[rune][]string) []string {
 			res = append(res, "")
 			continue
 		}
+		// build the 8 lines for this word
 		for i := 0; i < 8; i++ {
-			var line string
+			line := ""
 			for _, letter := range word {
-				line += charmap[letter][i]
+				// if the letter is missing in banner, use blank
+				if chars, ok := charmap[letter]; ok {
+					line += chars[i]
+				} else {
+					line += "        " // 8 spaces as fallback
+				}
 			}
 			res = append(res, line)
 		}
